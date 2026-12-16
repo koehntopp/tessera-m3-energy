@@ -1,13 +1,13 @@
-# What tools/preview.py shows (docs/PREVIEW.md): a sunny noon with the battery charging, an evening with the units in
-# kW and kWh, a tile without a battery, and a tile nobody has set up yet.
+# What tools/preview.py shows (docs/PREVIEW.md): a sunny noon with the battery charging, an evening with the power in
+# kW, a tile without a battery, and a tile nobody has set up yet.
 tiles:
   - tile: flow
     name: Noon
-    options: { solar: sensor.solar_power, energy: sensor.solarbank_energy, soc: sensor.solarbank_level, house: sensor.house_power }
+    options: { solar: sensor.solar_power, soc: sensor.solarbank_level, house: sensor.house_power }
     sizes: [1x1, 2x1, 3x1, 4x1, 2x2, 4x2]
   - tile: flow
     name: Evening
-    options: { solar: sensor.evening_solar, energy: sensor.evening_energy, soc: sensor.evening_level, house: sensor.evening_house }
+    options: { solar: sensor.evening_solar, soc: sensor.evening_level, house: sensor.evening_house }
     sizes: [2x1, 3x1]
   - tile: flow
     name: No battery
@@ -19,10 +19,8 @@ tiles:
 
 states:
   sensor.solar_power: { state: "2430", attributes: { friendly_name: Solar power, unit_of_measurement: W, device_class: power } }
-  sensor.solarbank_energy: { state: "1600", attributes: { friendly_name: Solarbank energy, unit_of_measurement: Wh, device_class: energy_storage } }
   sensor.solarbank_level: { state: "80", attributes: { friendly_name: Solarbank level, unit_of_measurement: "%", device_class: battery } }
   sensor.house_power: { state: "812", attributes: { friendly_name: House power, unit_of_measurement: W, device_class: power } }
   sensor.evening_solar: { state: "0.0", attributes: { friendly_name: Solar power, unit_of_measurement: kW, device_class: power } }
-  sensor.evening_energy: { state: "0.42", attributes: { friendly_name: Battery energy, unit_of_measurement: kWh, device_class: energy_storage } }
   sensor.evening_level: { state: "21", attributes: { friendly_name: Battery level, unit_of_measurement: "%", device_class: battery } }
   sensor.evening_house: { state: "1.35", attributes: { friendly_name: House power, unit_of_measurement: kW, device_class: power } }

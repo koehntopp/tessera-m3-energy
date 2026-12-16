@@ -9,11 +9,9 @@
     "name": "M3 Energie",
     "summary": "Solarleistung, Akkuladung und Hausverbrauch in einer Reihe aus drei Symbolen.",
     "tile_name": "Energie",
-    "tile_example": "2,4 kW · 1,6 kWh 80 % · 0,8 kW",
+    "tile_example": "2,4 kW · 80 % · 0,8 kW",
     "opt_solar": "Solarleistung",
     "opt_solar_hint": "Ein Leistungssensor dessen, was die Solaranlage gerade erzeugt, in W oder kW.",
-    "opt_energy": "Akku-Energie",
-    "opt_energy_hint": "Ein Sensor der Energie, die der Akku gerade hält, in Wh oder kWh.",
     "opt_soc": "Akkustand",
     "opt_house": "Hausverbrauch",
     "opt_house_hint": "Ein Leistungssensor dessen, was das Haus gerade verbraucht, in W oder kW."
