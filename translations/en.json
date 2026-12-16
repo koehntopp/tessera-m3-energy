@@ -1,0 +1,21 @@
+{
+  "_meta": {
+    "name": "English"
+  },
+  "screen": {
+    "decimal": "."
+  },
+  "app": {
+    "name": "M3 energy",
+    "summary": "Solar power, the home battery's charge and the house's use in one row of three icons.",
+    "tile_name": "Energy",
+    "tile_example": "2.4 kW · 1.6 kWh 80 % · 0.8 kW",
+    "opt_solar": "Solar power",
+    "opt_solar_hint": "A power sensor of what the solar panels make now, in W or kW.",
+    "opt_energy": "Battery energy",
+    "opt_energy_hint": "A sensor of the energy the battery holds now, in Wh or kWh.",
+    "opt_soc": "Battery level",
+    "opt_house": "House usage",
+    "opt_house_hint": "A power sensor of what the house uses now, in W or kW."
+  }
+}

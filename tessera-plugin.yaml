@@ -1,0 +1,33 @@
+# The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
+# every name, label and hint below is a key into translations/<language>.json, part "app".
+# Every field is explained in docs/MANIFEST.md of the tessera-plugins repository.
+#
+# M3 energy: the house's energy at a glance, in the Material 3 look of the other M3 tiles. Three wells in one row:
+# the solar panels with what they make now (kW), the home battery with what it holds (kWh) and its state of charge
+# (%), and the house with what it uses now (kW).
+id: m3_energy
+version: 0.1.0
+api: "0.26"
+icon: solar-power
+maintainer: koehntopp
+license: MIT
+stage: beta
+topics: [energy, home]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 8
+
+tiles:
+  - id: flow
+    name: tile_name
+    icon: solar-power
+    sizes: { min: 1x1, max: 4x2 }
+    # Three wells with an icon each and four labels; the tile and its readings live in PSRAM.
+    memory: 800
+    example: tile_example
+    options:
+      - { id: solar, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [power], matches: [solar_power, pv_power], label: opt_solar, hint: opt_solar_hint }
+      - { id: energy, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [energy_storage, energy], matches: [battery_energy, stored_energy], label: opt_energy, hint: opt_energy_hint }
+      - { id: soc, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [battery], matches: [battery_level, soc], label: opt_soc }
+      - { id: house, kind: entity, domains: [sensor], attributes: [unit_of_measurement], device_class: [power], matches: [house_power, home_power, consumption], label: opt_house, hint: opt_house_hint }
